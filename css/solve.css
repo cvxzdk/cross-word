@@ -1,0 +1,105 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #1a1a2e;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: white;
+}
+
+.solve-container {
+  width: 100%;
+  max-width: 650px;
+}
+
+.back-btn {
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1px solid #2a2a4a;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 30px;
+  transition: background 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.back-btn:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+
+.solve-box {
+  background: #16213e;
+  border-radius: 20px;
+  padding: 50px 40px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  border: 1px solid #2a2a4a;
+}
+
+.clue {
+  font-size: 1.3rem;
+  color: #aaa;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.letter-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.letter-box {
+  width: 52px;
+  height: 60px;
+  background: #0f3460;
+  border: 2px solid #2a2a5a;
+  border-radius: 10px;
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  color: white;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  caret-color: transparent;
+}
+.letter-box:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102,126,234,0.3);
+}
+.letter-box.correct {
+  background: rgba(76,175,80,0.2);
+  border-color: #4CAF50;
+  color: #81c784;
+}
+.letter-box.wrong {
+  background: rgba(244,67,54,0.2);
+  border-color: #f44336;
+  color: #e57373;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+.feedback {
+  font-size: 1.1rem;
+  font-weight: bold;
+  min-height: 28px;
+  color: #f44336;
+  transition: color 0.2s;
+}
+.feedback.correct { color: #4CAF50; }

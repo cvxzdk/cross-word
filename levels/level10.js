@@ -1,0 +1,50 @@
+const level10 = {
+  level: 10,
+  grid: [
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "D", ".", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "E", ".", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "S", ".", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "T", ".", ".", ".", "E", ".", ".", "B", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", "P", "A", "L", "A", "C", "E", ".", ".", ".", "R", ".", ".", "R", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "M", ".", "J", ".", "T", "H", "R", "O", "N", "E", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "P", ".", "U", ".", ".", ".", ".", "N", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", "V", "I", "O", "L", "I", "N", ".", ".", "O", ".", "Z", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "E", ".", "G", "L", "A", "C", "I", "E", "R", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", "M", ".", ".", ".", "L", ".", ".", "E", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", "C", "A", "S", "T", "L", "E", ".", "F", "A", "B", "R", "I", "C", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", "R", ".", "H", ".", ".", "C", ".", "N", ".", "H", ".", ".", "."],
+    [".", "S", "H", "A", "D", "O", "W", ".", ".", "B", ".", "U", ".", ".", "R", ".", ".", ".", "Y", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", "I", ".", ".", "L", ".", "N", ".", ".", "A", ".", "G", ".", "T", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", "S", "H", "I", "E", "L", "D", ".", ".", "T", "O", "R", "C", "H", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", "D", ".", ".", ".", ".", "E", ".", ".", "E", ".", "A", ".", "M", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", "O", ".", ".", ".", ".", "R", ".", ".", "R", ".", "V", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", "M", ".", ".", ".", ".", ".", ".", ".", ".", ".", "E", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "L", ".", ".", ".", ".", "."],
+    [".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", ".", "."]
+  ],
+  words: [
+    { word: "DESERT",  clue: "A hot, dry, barren landscape with very little rain",    row: 1,  col: 15, direction: "down"   },
+    { word: "TEMPLE",  clue: "A sacred building dedicated to worship",                row: 4,  col: 11, direction: "down"   },
+    { word: "PALACE",  clue: "A grand official residence of royalty",                  row: 5,  col: 6,  direction: "across" },
+    { word: "THRONE",  clue: "The ceremonial seat of a monarch",                       row: 6,  col: 15, direction: "across" },
+    { word: "JUNGLE",  clue: "A dense tropical forest teeming with wildlife",          row: 6,  col: 13, direction: "down"   },
+    { word: "BRONZE",  clue: "A brownish-gold alloy of copper and tin",                row: 4,  col: 18, direction: "down"   },
+    { word: "VIOLIN",  clue: "A bowed string instrument played under the chin",        row: 8,  col: 8,  direction: "across" },
+    { word: "OCEAN",   clue: "A vast expanse of salt water covering the Earth",        row: 8,  col: 16, direction: "down"   },
+    { word: "GLACIER", clue: "A slow-moving mass of ice formed from compacted snow",   row: 9,  col: 13, direction: "across" },
+    { word: "MARBLE",  clue: "A hard, polished rock used in sculpture and architecture", row: 10, col: 9, direction: "down"  },
+    { word: "CASTLE",  clue: "A large fortified medieval stone building",              row: 11, col: 8,  direction: "across" },
+    { word: "FABRIC",  clue: "Woven or knitted material; cloth",                       row: 11, col: 15, direction: "across" },
+    { word: "THUNDER", clue: "The loud booming sound following a lightning bolt",      row: 11, col: 11, direction: "down"   },
+    { word: "RHYTHM",  clue: "A strong, regular repeated pattern of sound",            row: 11, col: 18, direction: "down"   },
+    { word: "SHADOW",  clue: "A dark area formed by blocking a light source",         row: 13, col: 1,  direction: "across" },
+    { word: "CRATER",  clue: "A large bowl-shaped hollow from a meteorite impact",    row: 12, col: 14, direction: "down"   },
+    { word: "WISDOM",  clue: "The ability to make good judgments from experience",     row: 13, col: 6,  direction: "down"   },
+    { word: "SHIELD",  clue: "A protective barrier held to deflect blows in battle",   row: 15, col: 6,  direction: "across" },
+    { word: "TORCH",   clue: "A handheld device that produces light or fire",          row: 15, col: 14, direction: "across" },
+    { word: "GRAVEL",  clue: "Loose small stones used on paths and driveways",         row: 14, col: 16, direction: "down"   }
+  ]
+};
+
+export default level10;

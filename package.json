@@ -1,0 +1,8 @@
+{
+  "name": "crucigramas",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "bun --watch server.js",
+    "start": "bun server.js"
+  }
+}
