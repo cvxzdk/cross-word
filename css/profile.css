@@ -1,0 +1,109 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  background: var(--bg); min-height: 100vh; color: var(--text); overflow-x: hidden;
+}
+
+.bg-orb { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(80px); animation: drift 10s ease-in-out infinite alternate; }
+.orb1 { width: 650px; height: 650px; background: radial-gradient(circle, var(--orb1), transparent 70%); top: -250px; left: -200px; }
+.orb2 { width: 550px; height: 550px; background: radial-gradient(circle, var(--orb2), transparent 70%); bottom: -200px; right: -150px; animation-delay: -5s; }
+.orb3 { width: 350px; height: 350px; background: radial-gradient(circle, var(--orb3), transparent 70%); top: 55%; left: 45%; animation-delay: -3s; }
+@keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(35px,22px) scale(1.04); } }
+
+.glass {
+  background: var(--glass); backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid var(--glass-border); border-top-color: var(--glass-border-top);
+  box-shadow: var(--glass-shadow);
+}
+
+.profile-container { position: relative; z-index: 1; min-height: 100vh; padding: 16px 20px 40px; max-width: 860px; margin: 0 auto; }
+
+.profile-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 20px; border-radius: 18px; margin-bottom: 24px;
+}
+.profile-header h1 { font-size: 1.1rem; font-weight: 700; background: var(--text-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.back-btn {
+  padding: 8px 16px; background: var(--surface); color: var(--text-sub);
+  border: 1px solid var(--surface-border); border-radius: 50px; cursor: pointer;
+  font-size: 13px; font-weight: 500; transition: all 0.2s;
+}
+.back-btn:hover { background: var(--surface-hover); transform: translateY(-1px); }
+
+.theme-btn {
+  background: var(--toggle-bg); border: 1px solid var(--toggle-border);
+  border-radius: 50%; width: 36px; height: 36px; cursor: pointer;
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; color: var(--text);
+}
+.theme-btn:hover { background: var(--surface-hover); transform: scale(1.1); }
+
+.hero-card { padding: 36px 32px; border-radius: 28px; text-align: center; margin-bottom: 24px; }
+.avatar {
+  width: 80px; height: 80px; background: var(--accent-gradient);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; font-weight: 800; color: white; margin: 0 auto 18px;
+  box-shadow: 0 8px 32px rgba(102,126,234,0.4); border: 2px solid rgba(255,255,255,0.2);
+}
+.hero-card h2 { font-size: 1.7rem; font-weight: 800; margin-bottom: 4px; color: var(--text); }
+.joined { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+.stats-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.stat-pill {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 14px 22px; background: var(--stat-pill); border: 1px solid var(--stat-pill-border);
+  border-radius: 16px; min-width: 90px; transition: all 0.2s;
+}
+.stat-pill:hover { background: var(--surface-hover); transform: translateY(-2px); }
+.stat-value { font-size: 1.5rem; font-weight: 800; background: var(--text-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+.section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; padding: 0 4px; }
+
+/* Achievements */
+.achievements-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 8px;
+}
+.achiev-card {
+  padding: 16px 18px; border-radius: 18px; display: flex; gap: 14px; align-items: center;
+  transition: all 0.2s;
+}
+.achiev-card.unlocked { background: var(--glass); border: 1px solid var(--glass-border); }
+.achiev-card.unlocked:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(102,126,234,0.15); }
+.achiev-card.locked { background: var(--achiev-locked); border: 1px solid var(--achiev-locked-border); opacity: 0.55; }
+.achiev-icon { font-size: 1.8rem; flex-shrink: 0; }
+.achiev-info {}
+.achiev-label { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.achiev-desc  { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+.achiev-card.locked .achiev-icon { filter: grayscale(1); }
+
+/* Level list */
+.levels-list { display: flex; flex-direction: column; gap: 10px; }
+.level-row {
+  padding: 16px 20px; border-radius: 18px; display: flex; align-items: center; gap: 16px;
+  background: var(--glass); border: 1px solid var(--glass-border); transition: all 0.2s;
+}
+.level-row:hover { transform: translateX(4px); }
+.level-row-num  { font-size: 12px; font-weight: 700; color: var(--text-muted); width: 60px; text-transform: uppercase; letter-spacing: 0.06em; }
+.level-row-bar  { flex: 1; }
+.level-row-bar-track { background: var(--bar-track); border-radius: 50px; height: 6px; overflow: hidden; margin-top: 6px; }
+.level-row-bar-fill  { height: 100%; border-radius: 50px; background: linear-gradient(90deg,#667eea,#a78bfa); transition: width 0.6s ease; }
+.level-row-words { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.level-row-stars { display: flex; gap: 3px; }
+.level-row-stars svg { width: 15px; height: 15px; }
+.level-row-status { font-size: 12px; color: var(--text-dim); width: 70px; text-align: right; font-weight: 500; }
+.level-row-status.done   { color: var(--success); }
+.level-row-status.locked { color: var(--text-dim); }
+
+@media (max-width: 600px) {
+  .achievements-grid { grid-template-columns: 1fr 1fr; }
+  .hero-card { padding: 28px 20px; }
+  .stats-row { gap: 8px; }
+  .stat-pill { padding: 12px 14px; min-width: 70px; }
+}
+@media (max-width: 420px) {
+  .achievements-grid { grid-template-columns: 1fr; }
+  .level-row { flex-wrap: wrap; }
+}

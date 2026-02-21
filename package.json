@@ -2,7 +2,7 @@
   "name": "crucigramas",
   "version": "1.0.0",
   "scripts": {
-    "dev": "bun --watch server.js",
+    "dev": "bun --watch server.js -- --host",
     "start": "bun server.js"
   }
 }

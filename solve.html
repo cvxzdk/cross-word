@@ -1,20 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crucigramas - Solve</title>
-  <link rel="stylesheet" href="/css/solve.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Solve – Crucigramas</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/solve.css">
+  <script src="/js/theme.js"></script>
 </head>
 <body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+
   <div class="solve-container">
-    <button id="backBtn" class="back-btn">← Back to map</button>
+    <div class="solve-top-bar">
+      <button class="back-btn" id="backBtn">← Back to map</button>
+      <button class="theme-btn" id="themeToggle" title="Toggle theme"></button>
+    </div>
     <div class="solve-box">
+      <p class="clue-label">Clue</p>
       <p class="clue" id="clue"></p>
       <div class="letter-boxes" id="letterBoxes"></div>
       <p class="feedback" id="feedback"></p>
+      <div class="hint-row">
+        <button class="hint-btn" id="hintBtn">💡 Hint (<span id="hintsLeft">3</span> left)</button>
+      </div>
     </div>
   </div>
+
   <script src="/js/solve.js"></script>
+  <script>initThemeButton();</script>
 </body>
 </html>

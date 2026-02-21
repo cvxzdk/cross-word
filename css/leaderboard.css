@@ -1,0 +1,83 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  background: var(--bg); min-height: 100vh; color: var(--text); overflow-x: hidden;
+}
+
+.bg-orb { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(80px); animation: drift 10s ease-in-out infinite alternate; }
+.orb1 { width: 650px; height: 650px; background: radial-gradient(circle, var(--orb1), transparent 70%); top: -250px; left: -200px; }
+.orb2 { width: 550px; height: 550px; background: radial-gradient(circle, var(--orb2), transparent 70%); bottom: -200px; right: -150px; animation-delay: -5s; }
+.orb3 { width: 400px; height: 400px; background: radial-gradient(circle, var(--orb3), transparent 70%); top: 40%; left: 55%; animation-delay: -3s; }
+@keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(35px,22px) scale(1.04); } }
+
+.glass {
+  background: var(--glass); backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid var(--glass-border); border-top-color: var(--glass-border-top);
+  box-shadow: var(--glass-shadow);
+}
+
+.lb-container { position: relative; z-index: 1; min-height: 100vh; padding: 16px 20px 40px; max-width: 720px; margin: 0 auto; }
+
+.lb-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 22px; border-radius: 18px; margin-bottom: 24px;
+}
+.lb-header h1 { font-size: 1.2rem; font-weight: 700; background: var(--text-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.back-btn {
+  padding: 8px 16px; background: var(--surface); color: var(--text-sub);
+  border: 1px solid var(--surface-border); border-radius: 50px; cursor: pointer;
+  font-size: 13px; font-weight: 500; transition: all 0.2s;
+}
+.back-btn:hover { background: var(--surface-hover); transform: translateY(-1px); }
+
+.theme-btn {
+  background: var(--toggle-bg); border: 1px solid var(--toggle-border);
+  border-radius: 50%; width: 36px; height: 36px; cursor: pointer;
+  font-size: 16px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; color: var(--text);
+}
+.theme-btn:hover { background: var(--surface-hover); transform: scale(1.1); }
+
+.lb-list { display: flex; flex-direction: column; gap: 10px; }
+
+.lb-row {
+  padding: 16px 20px; border-radius: 18px; display: flex; align-items: center; gap: 16px;
+  background: var(--glass); border: 1px solid var(--glass-border); transition: all 0.2s;
+}
+.lb-row:hover { transform: translateX(4px); border-color: rgba(102,126,234,0.3); }
+.lb-row.top1 { border-color: rgba(255,215,0,0.35); background: linear-gradient(135deg, rgba(255,215,0,0.06), var(--glass)); }
+.lb-row.top2 { border-color: rgba(192,192,192,0.3); }
+.lb-row.top3 { border-color: rgba(205,127,50,0.3); }
+.lb-row.me   { border-color: rgba(102,126,234,0.4); background: linear-gradient(135deg, rgba(102,126,234,0.08), var(--glass)); }
+
+.lb-rank { font-size: 1rem; font-weight: 800; width: 36px; text-align: center; flex-shrink: 0; }
+.lb-rank.gold   { color: #ffd700; }
+.lb-rank.silver { color: #c0c0c0; }
+.lb-rank.bronze { color: #cd7f32; }
+.lb-rank.num    { color: var(--text-muted); font-size: 14px; }
+
+.lb-avatar {
+  width: 40px; height: 40px; background: var(--accent-gradient); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 800; color: white; flex-shrink: 0;
+}
+
+.lb-name  { flex: 1; font-size: 15px; font-weight: 700; color: var(--text); }
+.lb-you   { font-size: 10px; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; margin-left: 6px; }
+
+.lb-stats { display: flex; gap: 16px; align-items: center; }
+.lb-stat  { text-align: center; }
+.lb-stat-val { font-size: 14px; font-weight: 700; color: var(--text); display: block; }
+.lb-stat-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.lb-streak { font-size: 13px; font-weight: 700; color: #fbbf24; }
+
+@media (max-width: 520px) {
+  .lb-stats { gap: 10px; }
+  .lb-stat-val { font-size: 13px; }
+  .lb-row { padding: 12px 14px; gap: 12px; }
+  .lb-avatar { width: 34px; height: 34px; font-size: 13px; }
+}

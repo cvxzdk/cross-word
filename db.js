@@ -8,7 +8,19 @@ db.run(`
     username TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
     email TEXT DEFAULT '',
+    streak INTEGER DEFAULT 0,
+    last_active TEXT DEFAULT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )
+`);
+
+db.run(`
+  CREATE TABLE IF NOT EXISTS sessions (
+    id TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    username TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
   )
 `);
 
@@ -19,10 +31,45 @@ db.run(`
     level INTEGER NOT NULL,
     words_solved INTEGER DEFAULT 0,
     stars INTEGER DEFAULT 0,
+    solved_indices TEXT DEFAULT '[]',
     last_played DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY(user_id) REFERENCES users(id),
     UNIQUE(user_id, level)
   )
 `);
+
+db.run(`
+  CREATE TABLE IF NOT EXISTS achievements (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    key TEXT NOT NULL,
+    unlocked_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(user_id, key),
+    FOREIGN KEY(user_id) REFERENCES users(id)
+  )
+`);
+
+db.run(`
+  CREATE TABLE IF NOT EXISTS daily_attempts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    date TEXT NOT NULL,
+    words_solved INTEGER DEFAULT 0,
+    total_words INTEGER DEFAULT 0,
+    completed INTEGER DEFAULT 0,
+    UNIQUE(user_id, date),
+    FOREIGN KEY(user_id) REFERENCES users(id)
+  )
+`);
+
+// Safely migrate existing databases
+const migrations = [
+  "ALTER TABLE users ADD COLUMN streak INTEGER DEFAULT 0",
+  "ALTER TABLE users ADD COLUMN last_active TEXT DEFAULT NULL",
+  "ALTER TABLE progress ADD COLUMN solved_indices TEXT DEFAULT '[]'",
+];
+for (const sql of migrations) {
+  try { db.run(sql); } catch {}
+}
 
 export default db;

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile – Crucigramas</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/profile.css">
+  <script src="/js/theme.js"></script>
+</head>
+<body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <div class="profile-container">
+    <div class="profile-header glass">
+      <button class="back-btn" onclick="window.location.href='/dashboard.html'">← Back</button>
+      <h1>Profile</h1>
+      <button class="theme-btn" id="themeToggle" title="Toggle theme"></button>
+    </div>
+
+    <div class="hero-card glass">
+      <div class="avatar" id="avatarInitial"></div>
+      <h2 id="username">Loading…</h2>
+      <p class="joined" id="joinedDate"></p>
+      <div class="stats-row">
+        <div class="stat-pill"><span class="stat-value" id="totalStars">—</span><span class="stat-label">Stars</span></div>
+        <div class="stat-pill"><span class="stat-value" id="levelsCompleted">—</span><span class="stat-label">Completed</span></div>
+        <div class="stat-pill"><span class="stat-value" id="totalWords">—</span><span class="stat-label">Words</span></div>
+        <div class="stat-pill"><span class="stat-value" id="totalLevels">—</span><span class="stat-label">Unlocked</span></div>
+        <div class="stat-pill"><span class="stat-value" id="streakStat">—</span><span class="stat-label">🔥 Streak</span></div>
+      </div>
+    </div>
+
+    <p class="section-label">Achievements</p>
+    <div class="achievements-grid" id="achievementsGrid"></div>
+
+    <p class="section-label" style="margin-top:28px">Level Progress</p>
+    <div class="levels-list" id="levelsList"></div>
+  </div>
+
+  <script src="/js/profile.js"></script>
+  <script>initThemeButton();</script>
+</body>
+</html>

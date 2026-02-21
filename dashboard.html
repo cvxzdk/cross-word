@@ -1,22 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crucigramas - Dashboard</title>
-  <link rel="stylesheet" href="/css/dashboard.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – Crucigramas</title>
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <script src="/js/theme.js"></script>
 </head>
 <body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
   <div class="dashboard">
-    <div class="header">
+    <div class="header glass">
       <h1>🧩 Crucigramas</h1>
-      <div class="user-info">
-        <span id="welcomeMsg"></span>
-        <button id="logoutBtn" class="logout-btn">Logout</button>
+      <div class="header-right">
+        <span class="streak-badge" id="streakBadge" style="display:none"></span>
+        <button class="theme-btn" id="themeToggle" title="Toggle theme"></button>
+        <button class="icon-btn" id="leaderboardBtn" title="Leaderboard">🏆</button>
+        <button class="profile-btn" id="profileBtn">
+          <div class="profile-avatar-sm" id="avatarInitial"></div>
+          <span id="welcomeMsg">Loading…</span>
+        </button>
+        <button class="logout-btn" id="logoutBtn">Sign out</button>
       </div>
     </div>
+
+    <!-- Daily puzzle -->
+    <div class="daily-section" id="dailySection" style="display:none">
+      <p class="section-title">Daily Puzzle</p>
+      <div class="daily-card glass" id="dailyCard"></div>
+    </div>
+
+    <p class="section-title">Choose a Level</p>
     <div class="levels-grid" id="levelsGrid"></div>
   </div>
+
+  <!-- Achievement toast -->
+  <div class="achievement-toast" id="achievementToast" style="display:none">
+    <span id="toastIcon"></span>
+    <div>
+      <div class="toast-label">Achievement Unlocked!</div>
+      <div id="toastName" class="toast-name"></div>
+    </div>
+  </div>
+
   <script src="/js/dashboard.js"></script>
+  <script>initThemeButton();</script>
 </body>
 </html>
