@@ -1,0 +1,202 @@
+.page {
+    min-height: 100vh;
+    background: var(--bg);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--bg2), var(--bg3));
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.loading {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-2);
+    font-size: 14px;
+}
+
+.content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+}
+
+/* ── Hero ── */
+.hero {
+    background: linear-gradient(135deg, var(--bg2), var(--bg3));
+    border: 1px solid var(--border);
+    border-radius: var(--r-2xl);
+    padding: 32px 36px;
+    margin-bottom: 32px;
+}
+
+.heroMain {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #facc15);
+    color: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    flex-shrink: 0;
+    border: 2px solid var(--accent-border);
+    box-shadow: 0 0 24px rgba(234, 179, 8, 0.15);
+}
+
+.heroInfo {
+    flex: 1;
+}
+
+.name {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+.joined {
+    font-size: 13px;
+    color: var(--text-3);
+    margin-top: 3px;
+}
+
+.statsRow {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.statPill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 14px 22px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    min-width: 80px;
+    flex: 1;
+    transition: border-color 0.15s;
+}
+.statPill:hover {
+    border-color: var(--border-md);
+}
+.statIcon {
+    color: var(--accent);
+    margin-bottom: 4px;
+}
+.statVal {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: "DM Mono", monospace;
+    letter-spacing: -0.02em;
+}
+.statLbl {
+    font-size: 10px;
+    color: var(--text-3);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+}
+
+/* ── Section ── */
+.section {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Achievements ── */
+.achievGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 8px;
+}
+
+.achievCard {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+}
+.achievUnlocked {
+    background: var(--bg2);
+}
+.achievUnlocked:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-md);
+    box-shadow: var(--shadow-sm);
+}
+.achievLocked {
+    background: var(--bg);
+    opacity: 0.4;
+}
+
+.achievIcon {
+    font-size: 24px;
+    flex-shrink: 0;
+    color: var(--accent);
+}
+.achievLabel {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+.achievDesc {
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+    .heroMain {
+        flex-direction: column;
+        text-align: center;
+    }
+    .achievGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .content {
+        padding: 16px 12px 80px;
+    }
+    .statsRow {
+        gap: 6px;
+    }
+    .statPill {
+        padding: 10px 14px;
+        min-width: 64px;
+    }
+    .header {
+        padding: 11px 14px;
+    }
+}
